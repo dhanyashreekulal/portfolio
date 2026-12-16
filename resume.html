@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Resume</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #222;
+}
+
+header {
+    background: #17365d;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+nav {
+    background: #244f7c;
+    text-align: center;
+    padding: 12px;
+}
+
+nav button {
+    padding: 10px 25px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.container {
+    width: 92%;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+#home {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+h2 {
+    color: #17365d;
+    text-align: center;
+}
+
+h3 {
+    color: #17365d;
+    border-bottom: 2px solid #244f7c;
+    padding-bottom: 5px;
+    margin-top: 16px;
+}
+
+label {
+    display: block;
+    margin-top: 13px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.action {
+    background: #17365d;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    margin: 15px 5px 0 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.action:hover {
+    background: #28649c;
+}
+
+#resumeOutput {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border: 1px solid #ccc;
+}
+
+.resume-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    border-bottom: 2px solid #17365d;
+    padding-bottom: 12px;
+}
+
+.resume-header h2 {
+    text-align: left;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.profile-photo {
+    width: 110px;
+    height: 125px;
+    object-fit: cover;
+    border: 1px solid #777;
+    display: none;
+}
+
+.resume-content p {
+    line-height: 1.3;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+.personal-details p {
+    margin: 5px 0;
+}
+
+footer {
+    background: #17365d;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 25px;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+
+    body {
+        background: white;
+        font-size: 10pt;
+    }
+
+    header, nav, footer, .form-area, .action, #home {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    #resumeOutput {
+        display: block !important;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    #resumeOutput h2 {
+        font-size: 17pt;
+    }
+
+    #resumeOutput h3 {
+        font-size: 10.5pt;
+        margin-top: 9px;
+        margin-bottom: 4px;
+        padding-bottom: 3px;
+        page-break-after: avoid;
+    }
+
+    #resumeOutput p {
+        font-size: 9.5pt;
+        line-height: 1.2;
+    }
+
+    .profile-photo {
+        width: 95px;
+        height: 110px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Personal Website</h1>
+    <p>Resume</p>
+</header>
+
+<nav>
+    <button onclick="showHome()">Home</button>
+    <button onclick="showResume()">Resume</button>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="container">
+    <h2>Welcome to My Website</h2>
+    <p>This website contains my professional Resume.</p>
+    <p>Click the Resume button to enter your details.</p>
+</div>
+
+<!-- RESUME PAGE -->
+<div id="resume" class="container" style="display:none;">
+
+    <div class="form-area">
+        <h2>RESUME FORM</h2>
+
+        <form id="resumeForm">
+
+            <label>Upload Your Photo</label>
+            <input type="file" id="rphoto" accept="image/*" required>
+
+            <label>Full Name</label>
+            <input type="text" id="rname" placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="remail" placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="rphone" placeholder="Enter your phone number" required>
+
+            <label>Date of Birth</label>
+            <input type="date" id="rdob" required>
+
+            <label>Gender</label>
+            <select id="rgender" required>
+                <option value="">Select Gender</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Other</option>
+            </select>
+
+            <label>Nationality</label>
+            <input type="text" id="rnationality" placeholder="Enter your nationality" required>
+
+            <label>Career Objective</label>
+            <textarea id="robjective" rows="3" required>To obtain an opportunity where I can apply my technical knowledge, improve my skills, and contribute to the growth of the organization.</textarea>
+
+            <label>Educational Qualification</label>
+            <textarea id="reducation" rows="3" required>Currently pursuing Bachelor of Engineering in Computer Science and Engineering at Canara Engineering College, Benjanapadav.</textarea>
+
+            <label>Technical Skills</label>
+            <textarea id="rskills" rows="3" required>I have basic knowledge of Java, HTML, CSS, Python, and SQL. I am interested in learning new technologies and improving my programming skills.</textarea>
+
+            <label>Projects</label>
+            <textarea id="rprojects" rows="4" required>Developed a project titled "MediCare+ – AI Powered Medicine Reminder Intelligent Platform". It helps patients receive medicine reminders through email notifications and sends alerts to family members if the reminder is not viewed.</textarea>
+
+            <label>Strengths</label>
+            <textarea id="rstrengths" rows="3" required>I am a hardworking and responsible person with good learning ability. I can work well in a team, adapt to new situations, and complete assigned tasks with dedication.</textarea>
+
+            <button class="action" type="submit">Submit Resume</button>
+            <button class="action" type="reset">Clear Form</button>
+
+        </form>
+    </div>
+
+    <!-- RESUME OUTPUT -->
+    <div id="resumeOutput">
+
+        <div class="resume-header">
+            <div>
+                <h2 id="outRName"></h2>
+                <p id="outRContact"></p>
+            </div>
+
+            <img id="outRPhoto" class="profile-photo" alt="Profile Photo">
+        </div>
+
+        <div class="resume-content">
+
+            <h3>PERSONAL DETAILS</h3>
+
+            <div class="personal-details">
+                <p><b>Date of Birth:</b> <span id="outDob"></span></p>
+                <p><b>Gender:</b> <span id="outGender"></span></p>
+                <p><b>Nationality:</b> <span id="outNationality"></span></p>
+            </div>
+
+            <h3>CAREER OBJECTIVE</h3>
+            <p id="outObjective"></p>
+
+            <h3>EDUCATIONAL QUALIFICATION</h3>
+            <p id="outEducation"></p>
+
+            <h3>TECHNICAL SKILLS</h3>
+            <p id="outSkills"></p>
+
+            <h3>PROJECTS</h3>
+            <p id="outProjects"></p>
+
+            <h3>STRENGTHS</h3>
+            <p id="outStrengths"></p>
+
+            <br>
+
+            <p><b>Place:</b> __________________</p>
+            <p><b>Date:</b> __________________</p>
+
+            <p><b>Signature:</b><br>(Your Name)</p>
+
+        </div>
+
+        <button class="action" onclick="printResume()">Print Resume</button>
+        <button class="action" onclick="editResume()">Edit Resume</button>
+
+    </div>
+</div>
+
+<footer>
+    <p>My Personal Website | Resume</p>
+</footer>
+
+<script>
+
+// SHOW HOME PAGE
+function showHome() {
+    document.getElementById("home").style.display = "block";
+    document.getElementById("resume").style.display = "none";
+    document.getElementById("resumeOutput").style.display = "none";
+}
+
+// SHOW RESUME FORM
+function showResume() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("resume").style.display = "block";
+    document.getElementById("resumeOutput").style.display = "none";
+}
+
+// GET FORM VALUE
+function getValue(id) {
+    return document.getElementById(id).value.trim();
+}
+
+// READ PHOTO
+function readPhoto() {
+    return new Promise(function(resolve, reject) {
+
+        const file = document.getElementById("rphoto").files[0];
+
+        if (!file || !file.type.startsWith("image/")) {
+            reject("Please select a valid photo.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function() {
+            const image = document.getElementById("outRPhoto");
+            image.src = reader.result;
+            image.style.display = "block";
+            resolve();
+        };
+
+        reader.onerror = function() {
+            reject("Unable to read the selected photo.");
+        };
+
+        reader.readAsDataURL(file);
+    });
+}
+
+// SUBMIT RESUME
+document.getElementById("resumeForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    try {
+
+        await readPhoto();
+
+        document.getElementById("outRName").textContent =
+            getValue("rname");
+
+        document.getElementById("outRContact").textContent =
+            getValue("remail") + " | " + getValue("rphone");
+
+        document.getElementById("outDob").textContent =
+            getValue("rdob");
+
+        document.getElementById("outGender").textContent =
+            getValue("rgender");
+
+        document.getElementById("outNationality").textContent =
+            getValue("rnationality");
+
+        document.getElementById("outObjective").textContent =
+            getValue("robjective");
+
+        document.getElementById("outEducation").textContent =
+            getValue("reducation");
+
+        document.getElementById("outSkills").textContent =
+            getValue("rskills");
+
+        document.getElementById("outProjects").textContent =
+            getValue("rprojects");
+
+        document.getElementById("outStrengths").textContent =
+            getValue("rstrengths");
+
+        document.getElementById("resumeOutput").style.display = "block";
+
+        document.getElementById("resumeOutput").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+        alert(error);
+    }
+});
+
+// EDIT RESUME
+function editResume() {
+    document.getElementById("resumeOutput").style.display = "none";
+
+    document.querySelector("#resume .form-area").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// PRINT RESUME ONLY
+function printResume() {
+    window.print();
+}
+
+// SHOW HOME BY DEFAULT
+showHome();
+
+</script>
+
+</body>
+</html>
